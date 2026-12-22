@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="觅宠归寻宠团队——专注宠物走失寻回，用专业与坚持帮助每一个家庭重聚。">
-<title>觅宠归 · 寻宠团队</title>
+<meta name="description" content="觅宠归——全国性专业寻宠（宠物侦探）服务品牌，24小时上门搜救走失猫咪、狗狗，配备无人机、热成像、生命探测仪，找回率90%以上。电话4006-087-089">
+<title>觅宠归 · 找猫找狗团队 | 全国寻宠侦探 24小时上门</title>
 <style>
   :root {
     --bg: #fbf9f6;
@@ -50,7 +50,9 @@
     background: var(--brand); color: #fff;
     display: flex; align-items: center; justify-content: center;
     font-size: 17px;
+    overflow: hidden;
   }
+  .logo .mark img { width: 100%; height: 100%; object-fit: cover; }
   .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--ink-sub); }
   .nav-links a { transition: color .15s; }
   .nav-links a:hover { color: var(--ink); }
@@ -122,7 +124,7 @@
 
   /* 服务 */
   .services {
-    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
   }
   .service {
     background: var(--card); border: 1px solid var(--line);
@@ -163,17 +165,13 @@
   .case:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
   .case .thumb {
     position: relative; height: 200px; overflow: hidden;
-    background:
-      linear-gradient(135deg, var(--brand-soft), var(--muted));
-    display: flex; align-items: center; justify-content: center;
+    background: var(--muted);
   }
-  .case .thumb .pet {
-    width: 96px; height: 96px; border-radius: 50%;
-    background: var(--card); color: var(--brand);
-    display: flex; align-items: center; justify-content: center;
-    box-shadow: var(--shadow);
+  .case .thumb img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .3s;
   }
-  .case .thumb .pet svg { width: 48px; height: 48px; }
+  .case:hover .thumb img { transform: scale(1.05); }
   .case .thumb .status {
     position: absolute; top: 16px; right: 16px;
     font-size: 12px; font-weight: 600; color: #fff;
@@ -277,11 +275,11 @@
 
 <header>
   <div class="wrap nav">
-    <a href="#top" class="logo"><span class="mark">觅</span>觅宠归</a>
+    <a href="#top" class="logo"><span class="mark"><img src="logo.jpg" alt="觅宠归"></span>觅宠归</a>
     <nav class="nav-links">
       <a href="#services" class="active">服务</a>
       <a href="#cases">案例</a>
-      <a href="#team">团队</a>
+      <a href="#team">流程</a>
       <a href="#about">关于</a>
       <a href="#contact">联系</a>
     </nav>
@@ -293,9 +291,9 @@
 
 <section class="hero">
   <div class="wrap">
-    <span class="tagline">让走失的毛孩子，回到你身边</span>
-    <h1><span class="brand">觅宠归</span> · 寻宠团队</h1>
-    <p class="sub">专业找猫找狗 · 用专业与坚持，帮助每一个家庭重聚。</p>
+    <span class="tagline">全国性寻宠侦探 · 24小时上门 · 本地1小时到达</span>
+    <h1><span class="brand">觅宠归</span> · 找猫找狗团队</h1>
+    <p class="sub">专业找猫找狗 · 无人机 · 热成像 · 生命探测仪，找回率 90% 以上</p>
     <div class="cta">
       <a href="tel:4006087089" class="btn btn-primary">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -309,9 +307,9 @@
 <section>
   <div class="wrap stats">
     <div class="stat"><div class="num">1000<span class="unit">+</span></div><div class="label">成功寻回</div></div>
-    <div class="stat"><div class="num">72<span class="unit">h</span></div><div class="label">平均寻回周期</div></div>
-    <div class="stat"><div class="num">24<span class="unit">h</span></div><div class="label">响应待命</div></div>
-    <div class="stat"><div class="num">96<span class="unit">%</span></div><div class="label">客户好评</div></div>
+    <div class="stat"><div class="num">90<span class="unit">%</span></div><div class="label">找回率</div></div>
+    <div class="stat"><div class="num">1<span class="unit">h</span></div><div class="label">本地到达</div></div>
+    <div class="stat"><div class="num">24<span class="unit">h</span></div><div class="label">全年无休</div></div>
   </div>
 </section>
 
@@ -319,33 +317,45 @@
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">SERVICES</div>
-      <h2>我们的服务</h2>
-      <p>从线索搜集到寻回陪伴，全流程守护每一次寻找。</p>
+      <h2>专业寻宠服务</h2>
+      <p>结合宠物习性、现场线索与专业设备，一对一定制搜寻方案。</p>
     </div>
     <div class="services">
       <div class="service">
         <div class="idx">01</div>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></div>
-        <h3>线索搜集</h3>
-        <p>张贴寻宠启事，走访周边社区，排查监控，锁定走失方向。</p>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+        <h3>快速响应</h3>
+        <p>24 小时全年无休接单，就近出发，本地 1 小时抵达，把握黄金搜救时机。</p>
       </div>
       <div class="service">
         <div class="idx">02</div>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><circle cx="12" cy="8" r="4"/></svg></div>
-        <h3>现场追踪</h3>
-        <p>足迹研判、定点蹲守与地毯式搜索，专业寻宠经验提升命中率。</p>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <h3>专业设备</h3>
+        <p>配备无人机、热成像仪、生命探测仪及专业诱捕工具辅助搜寻。</p>
       </div>
       <div class="service">
         <div class="idx">03</div>
-        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
-        <h3>信息扩散</h3>
-        <p>多渠道发布寻宠信息，联动社群与志愿者，扩大寻找范围。</p>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><circle cx="12" cy="8" r="4"/></svg></div>
+        <h3>经验研判</h3>
+        <p>熟悉猫狗走失习性，依据毛发、脚印、粪便等线索判断走向。</p>
       </div>
       <div class="service">
         <div class="idx">04</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>定制方案</h3>
+        <p>根据现场环境、走失时间、宠物性格，一对一定制，拒绝盲目搜寻。</p>
+      </div>
+      <div class="service">
+        <div class="idx">05</div>
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>
-        <h3>寻回陪伴</h3>
-        <p>全程跟进直至安全到家，提供安抚与后续照护建议。</p>
+        <h3>上门搜救</h3>
+        <p>主打走失猫咪、狗狗上门搜救，同时承接猫咪救援、诱捕等服务。</p>
+      </div>
+      <div class="service">
+        <div class="idx">06</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>全程反馈</h3>
+        <p>前期评估、现场搜救、同步反馈进展，费用透明，全程安心。</p>
       </div>
     </div>
   </div>
@@ -361,8 +371,8 @@
     <div class="cases">
       <div class="case">
         <div class="thumb">
+          <img src="案例金毛.png" alt="走失6天的金毛成功寻回">
           <span class="status">已寻回</span>
-          <div class="pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.2c.5-2.6 3.5-2.6 4 0M6.5 7c-.3-2.2-3-2-3.2.2-.2 2.8 2.6 2.6 3.2.4M17.5 7c.3-2.2 3-2 3.2.2.2 2.8-2.6 2.6-3.2.4"/><path d="M12 8c-1 0-1.8.8-2.5 2-.7 1.2-1.5 2-1.5 3.5 0 1 .5 1.5 1 2 .5.5 1.5 1 2 1.5.3.3.5.7.5 1.2v2a1.5 1.5 0 0 0 3 0v-2c0-.5.2-.9.5-1.2.5-.5 1.5-1 2-1.5.5-.5 1-1 1-2 0-1.5-.8-2.3-1.5-3.5-.7-1.2-1.5-2-2.5-2z"/></svg></div>
         </div>
         <div class="body">
           <div class="tags"><span class="tag">犬类</span><span class="tag">杭州</span></div>
@@ -374,8 +384,8 @@
       </div>
       <div class="case">
         <div class="thumb">
+          <img src="案例橘猫.png" alt="受惊躲藏的橘猫成功寻回">
           <span class="status">已寻回</span>
-          <div class="pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c1.5 0 2.5 1 3 2 .8 1.6 2.2 3 3.2 3.5 1 .5 1.8 1.5 1.8 2.5 0 1.4-1.2 2.5-2.5 2.5-.8 0-1.5-.4-2-1-.5.6-1.2 1-2 1-.4 0-.8-.1-1.1-.3"/><path d="M12 4c-1.5 0-2.5 1-3 2-.8 1.6-2.2 3-3.2 3.5-1 .5-1.8 1.5-1.8 2.5 0 1.4 1.2 2.5 2.5 2.5.8 0 1.5-.4 2-1 .5.6 1.2 1 2 1 .8 0 1.5-.3 2-.7V20h3v-3.5"/></svg></div>
         </div>
         <div class="body">
           <div class="tags"><span class="tag">猫类</span><span class="tag">上海</span></div>
@@ -387,8 +397,8 @@
       </div>
       <div class="case">
         <div class="thumb">
+          <img src="案例柯基.png" alt="跨区走失的柯基成功寻回">
           <span class="status">已寻回</span>
-          <div class="pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.2c.5-2.6 3.5-2.6 4 0M6.5 7c-.3-2.2-3-2-3.2.2-.2 2.8 2.6 2.6 3.2.4M17.5 7c.3-2.2 3-2 3.2.2.2 2.8-2.6 2.6-3.2.4"/><path d="M12 8c-1 0-1.8.8-2.5 2-.7 1.2-1.5 2-1.5 3.5 0 1 .5 1.5 1 2 .5.5 1.5 1 2 1.5.3.3.5.7.5 1.2v2a1.5 1.5 0 0 0 3 0v-2c0-.5.2-.9.5-1.2.5-.5 1.5-1 2-1.5.5-.5 1-1 1-2 0-1.5-.8-2.3-1.5-3.5-.7-1.2-1.5-2-2.5-2z"/><path d="M8 6.5c0-1.5-2-2-2-2M16 6.5c0-1.5 2-2 2-2"/></svg></div>
         </div>
         <div class="body">
           <div class="tags"><span class="tag">犬类</span><span class="tag">南京</span></div>
@@ -405,30 +415,30 @@
 <section id="team">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">TEAM</div>
-      <h2>团队介绍</h2>
-      <p>一群热爱动物、经验丰富的寻宠人。</p>
+      <div class="eyebrow">PROCESS</div>
+      <h2>服务流程</h2>
+      <p>四步守护，从接单到寻回，全程透明高效。</p>
     </div>
     <div class="team">
       <div class="member">
-        <div class="avatar">林</div>
-        <div class="name">林寻</div>
-        <div class="role">创始人 / 首席寻宠师</div>
+        <div class="avatar">1</div>
+        <div class="name">快速接单</div>
+        <div class="role">24 小时全年无休，就近派单</div>
       </div>
       <div class="member">
-        <div class="avatar">陈</div>
-        <div class="name">陈归</div>
-        <div class="role">线索研判专家</div>
+        <div class="avatar">2</div>
+        <div class="name">现场评估</div>
+        <div class="role">结合环境、走失时间、宠物性格研判</div>
       </div>
       <div class="member">
-        <div class="avatar">苏</div>
-        <div class="name">苏觅</div>
-        <div class="role">社群运营 / 信息扩散</div>
+        <div class="avatar">3</div>
+        <div class="name">专业搜救</div>
+        <div class="role">线索追踪 + 无人机、热成像等设备</div>
       </div>
       <div class="member">
-        <div class="avatar">周</div>
-        <div class="name">周伴</div>
-        <div class="role">现场追踪执行</div>
+        <div class="avatar">4</div>
+        <div class="name">寻回交付</div>
+        <div class="role">同步反馈进展，直至安全到家</div>
       </div>
     </div>
   </div>
@@ -441,9 +451,10 @@
       <h2>关于我们</h2>
     </div>
     <div class="about-card">
-      <p>觅宠归寻宠团队成立于 2024 年，由一群长期参与宠物救助的伙伴发起。</p>
-      <p>我们相信每一次寻找都值得被认真对待，用专业方法和耐心，把走失的毛孩子平安带回家。</p>
-      <div class="q">让每一次寻找，都有回音</div>
+      <p>觅宠归是全国性专业寻宠（宠物侦探）服务品牌，主打走失猫咪、狗狗上门搜救，同时承接猫咪救援、诱捕等服务，多地布局、就近派单。</p>
+      <p>我们是一支专业、有爱心的团队，不仅具备丰富的经验和专业的技能，更拥有先进的寻宠设备和海量成功案例，找回率达 90% 以上。</p>
+      <p>团队配备无人机、热成像、生命探测仪等多种专业设备辅助寻找。队员均经严格专业培训，拥有超过 8 年以上的寻宠经验。</p>
+      <div class="q">宠物走失的每一分钟都至关重要，请立即委托我们，助您和家人团聚</div>
     </div>
   </div>
 </section>
@@ -452,7 +463,7 @@
   <div class="wrap">
     <div class="contact">
       <h2>联系我们</h2>
-      <p>宠物走失，请第一时间联系我们，我们随时待命。</p>
+      <p>宠物走失请立即委托，24 小时全年无休，就近出发，把握黄金搜救时机。</p>
       <div class="channels">
         <div class="channel"><div class="k">电话</div><div class="v">4006-087-089</div></div>
         <div class="channel"><div class="k">抖音</div><div class="v"><a href="https://v.douyin.com/j8tCsPR6DJM/" target="_blank" rel="noopener">v.douyin.com/j8tCsPR6DJM</a></div></div>
@@ -464,7 +475,7 @@
 
 <footer>
   <div class="wrap">
-    © 2026 觅宠归寻宠团队 · 让每一次寻找都有回音
+    © 2026 觅宠归寻宠团队 · 全国性专业寻宠（宠物侦探）服务品牌
   </div>
 </footer>
 
