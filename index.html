@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="觅宠归寻宠团队——专注宠物走失寻回，用专业与坚持帮助每一个家庭重聚。">
+<title>觅宠归 · 寻宠团队</title>
+<style>
+  :root {
+    --bg: #fbf9f6;
+    --bg-soft: #f4efe9;
+    --card: #ffffff;
+    --muted: #f1ebe3;
+    --ink: #2a231d;
+    --ink-sub: #6f655a;
+    --ink-faint: #9c9185;
+    --brand: #c06a3a;
+    --brand-deep: #a3552a;
+    --brand-soft: #f3e2d4;
+    --line: #e9e1d6;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --maxw: 1120px;
+    --shadow: 0 1px 2px rgba(42,35,29,.04), 0 8px 24px rgba(42,35,29,.06);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+  /* 导航 */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(251,249,246,.86);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+  .logo { display: flex; align-items: center; gap: 11px; font-weight: 600; font-size: 17px; letter-spacing: .5px; }
+  .logo .mark {
+    width: 36px; height: 36px; border-radius: 11px;
+    background: var(--brand); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+  .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--ink-sub); }
+  .nav-links a { transition: color .15s; }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-links .active { color: var(--brand); font-weight: 600; }
+  .nav-cta {
+    background: var(--brand); color: #fff; font-size: 13px; font-weight: 500;
+    padding: 9px 18px; border-radius: 999px; transition: background .15s;
+  }
+  .nav-cta:hover { background: var(--brand-deep); }
+
+  /* 主视觉 */
+  .hero {
+    padding: 96px 0 80px; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(720px 340px at 50% -60px, var(--brand-soft), transparent 70%);
+  }
+  .hero .tagline {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 13px; letter-spacing: 2px; color: var(--brand);
+    background: var(--brand-soft); padding: 7px 18px; border-radius: 999px;
+    margin-bottom: 26px;
+  }
+  .hero h1 { font-size: 50px; font-weight: 700; letter-spacing: 2px; line-height: 1.25; }
+  .hero h1 .brand { color: var(--brand); }
+  .hero .sub { margin-top: 20px; color: var(--ink-sub); font-size: 17px; max-width: 560px; margin-left: auto; margin-right: auto; }
+  .hero .cta { margin-top: 40px; display: flex; gap: 14px; justify-content: center; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 30px; border-radius: 999px;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    transition: transform .15s, background .15s, box-shadow .15s;
+  }
+  .btn svg { width: 17px; height: 17px; }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 6px 18px rgba(192,106,58,.28); }
+  .btn-primary:hover { background: var(--brand-deep); transform: translateY(-2px); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+  .btn-ghost:hover { border-color: var(--brand); color: var(--brand); transform: translateY(-2px); }
+
+  /* 区块通用 */
+  section { padding: 80px 0; }
+  .sec-head { text-align: center; margin-bottom: 52px; }
+  .sec-head .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 12px; color: var(--brand); letter-spacing: 3px; font-weight: 600;
+  }
+  .sec-head .eyebrow::before, .sec-head .eyebrow::after {
+    content: ""; width: 22px; height: 1px; background: var(--brand); opacity: .5;
+  }
+  .sec-head h2 { font-size: 32px; font-weight: 700; margin-top: 14px; letter-spacing: 1px; }
+  .sec-head p { color: var(--ink-sub); margin-top: 14px; font-size: 15px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+  /* 指标 */
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .stat {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 30px 20px; text-align: center;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .stat:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .stat .num { font-size: 38px; font-weight: 700; color: var(--brand); letter-spacing: .5px; }
+  .stat .num .unit { font-size: 20px; font-weight: 600; }
+  .stat .label { color: var(--ink-sub); font-size: 14px; margin-top: 8px; }
+
+  /* 服务 */
+  .services {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .service {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 30px 24px;
+    transition: transform .2s, box-shadow .2s, border-color .2s;
+    position: relative; overflow: hidden;
+  }
+  .service::after {
+    content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 3px;
+    background: var(--brand); transform: scaleX(0); transform-origin: left;
+    transition: transform .25s;
+  }
+  .service:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .service:hover::after { transform: scaleX(1); }
+  .service .icon {
+    width: 50px; height: 50px; border-radius: 13px;
+    background: var(--brand-soft); color: var(--brand);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 20px;
+  }
+  .service .icon svg { width: 24px; height: 24px; }
+  .service .idx {
+    font-size: 12px; color: var(--ink-faint); font-weight: 600; letter-spacing: 1px;
+  }
+  .service h3 { font-size: 18px; font-weight: 600; margin-top: 6px; }
+  .service p { color: var(--ink-sub); font-size: 14px; margin-top: 10px; }
+
+  /* 案例 */
+  .cases {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+  }
+  .case {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .22s, box-shadow .22s;
+  }
+  .case:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+  .case .thumb {
+    position: relative; height: 200px; overflow: hidden;
+    background:
+      linear-gradient(135deg, var(--brand-soft), var(--muted));
+    display: flex; align-items: center; justify-content: center;
+  }
+  .case .thumb .pet {
+    width: 96px; height: 96px; border-radius: 50%;
+    background: var(--card); color: var(--brand);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow);
+  }
+  .case .thumb .pet svg { width: 48px; height: 48px; }
+  .case .thumb .status {
+    position: absolute; top: 16px; right: 16px;
+    font-size: 12px; font-weight: 600; color: #fff;
+    background: #4a9d6a; padding: 4px 12px; border-radius: 999px;
+    letter-spacing: .5px;
+  }
+  .case .body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .case .tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .case .tag {
+    font-size: 12px; color: var(--brand);
+    background: var(--brand-soft); padding: 3px 11px; border-radius: 999px;
+  }
+  .case h3 { font-size: 18px; font-weight: 600; margin-top: 14px; line-height: 1.4; }
+  .case .meta {
+    color: var(--ink-faint); font-size: 13px; margin-top: 8px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .case .meta svg { width: 14px; height: 14px; }
+  .case p { color: var(--ink-sub); font-size: 14px; margin-top: 12px; flex: 1; }
+  .case .foot {
+    margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .case .foot .days { font-size: 13px; color: var(--ink-sub); }
+  .case .foot .days b { color: var(--brand); font-size: 16px; }
+  .case .foot .arrow { color: var(--brand); display: flex; }
+
+  /* 团队 */
+  .team {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .member {
+    text-align: center; padding: 28px 16px;
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .member:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+  .member .avatar {
+    width: 84px; height: 84px; border-radius: 50%;
+    background: var(--brand-soft); color: var(--brand);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; font-weight: 600; margin: 0 auto;
+    position: relative;
+  }
+  .member .avatar::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 50%;
+    border: 1px solid var(--brand); opacity: .25;
+  }
+  .member .name { font-size: 16px; font-weight: 600; margin-top: 16px; }
+  .member .role { color: var(--ink-sub); font-size: 13px; margin-top: 5px; }
+
+  /* 关于 */
+  .about-card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 48px 40px; text-align: center; max-width: 720px; margin: 0 auto;
+    box-shadow: var(--shadow);
+  }
+  .about-card p { color: var(--ink-sub); font-size: 15px; line-height: 2; }
+  .about-card p + p { margin-top: 16px; }
+  .about-card .q {
+    font-size: 22px; color: var(--brand); font-weight: 600; margin-top: 24px;
+  }
+
+  /* 联系 */
+  .contact {
+    background: linear-gradient(135deg, var(--brand), var(--brand-deep));
+    border-radius: var(--radius); padding: 56px 40px; text-align: center;
+    color: #fff; box-shadow: var(--shadow);
+  }
+  .contact h2 { font-size: 30px; font-weight: 700; letter-spacing: 1px; }
+  .contact > p { color: rgba(255,255,255,.85); margin-top: 14px; font-size: 15px; }
+  .contact .channels {
+    display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 36px;
+  }
+  .channel {
+    background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.22);
+    border-radius: var(--radius-sm); padding: 18px 28px; min-width: 170px;
+    backdrop-filter: blur(4px);
+  }
+  .channel .k { font-size: 12px; color: rgba(255,255,255,.7); letter-spacing: 1px; }
+  .channel .v { font-size: 16px; font-weight: 600; margin-top: 6px; }
+  .channel .v a { color: #fff; }
+  .channel .v a:hover { text-decoration: underline; }
+
+  footer {
+    border-top: 1px solid var(--line); padding: 36px 0; margin-top: 80px;
+    text-align: center; color: var(--ink-faint); font-size: 13px;
+  }
+  footer .wrap { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+
+  @media (max-width: 900px) {
+    .stats, .services, .team { grid-template-columns: repeat(2, 1fr); }
+    .cases { grid-template-columns: 1fr; }
+    .hero h1 { font-size: 34px; }
+    .nav-links { display: none; }
+    .contact { padding: 40px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="logo"><span class="mark">觅</span>觅宠归</a>
+    <nav class="nav-links">
+      <a href="#services" class="active">服务</a>
+      <a href="#cases">案例</a>
+      <a href="#team">团队</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <a href="#contact" class="nav-cta">寻求帮助</a>
+  </div>
+</header>
+
+<div id="top"></div>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tagline">让走失的毛孩子，回到你身边</span>
+    <h1><span class="brand">觅宠归</span> · 寻宠团队</h1>
+    <p class="sub">专业找猫找狗 · 用专业与坚持，帮助每一个家庭重聚。</p>
+    <div class="cta">
+      <a href="tel:4006087089" class="btn btn-primary">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        4006-087-089
+      </a>
+      <a href="#services" class="btn btn-ghost">了解服务</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap stats">
+    <div class="stat"><div class="num">1000<span class="unit">+</span></div><div class="label">成功寻回</div></div>
+    <div class="stat"><div class="num">72<span class="unit">h</span></div><div class="label">平均寻回周期</div></div>
+    <div class="stat"><div class="num">24<span class="unit">h</span></div><div class="label">响应待命</div></div>
+    <div class="stat"><div class="num">96<span class="unit">%</span></div><div class="label">客户好评</div></div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">SERVICES</div>
+      <h2>我们的服务</h2>
+      <p>从线索搜集到寻回陪伴，全流程守护每一次寻找。</p>
+    </div>
+    <div class="services">
+      <div class="service">
+        <div class="idx">01</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg></div>
+        <h3>线索搜集</h3>
+        <p>张贴寻宠启事，走访周边社区，排查监控，锁定走失方向。</p>
+      </div>
+      <div class="service">
+        <div class="idx">02</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/><circle cx="12" cy="8" r="4"/></svg></div>
+        <h3>现场追踪</h3>
+        <p>足迹研判、定点蹲守与地毯式搜索，专业寻宠经验提升命中率。</p>
+      </div>
+      <div class="service">
+        <div class="idx">03</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>信息扩散</h3>
+        <p>多渠道发布寻宠信息，联动社群与志愿者，扩大寻找范围。</p>
+      </div>
+      <div class="service">
+        <div class="idx">04</div>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></div>
+        <h3>寻回陪伴</h3>
+        <p>全程跟进直至安全到家，提供安抚与后续照护建议。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">CASES</div>
+      <h2>寻回案例</h2>
+      <p>每一个重逢，都是我们坚持的意义。</p>
+    </div>
+    <div class="cases">
+      <div class="case">
+        <div class="thumb">
+          <span class="status">已寻回</span>
+          <div class="pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.2c.5-2.6 3.5-2.6 4 0M6.5 7c-.3-2.2-3-2-3.2.2-.2 2.8 2.6 2.6 3.2.4M17.5 7c.3-2.2 3-2 3.2.2.2 2.8-2.6 2.6-3.2.4"/><path d="M12 8c-1 0-1.8.8-2.5 2-.7 1.2-1.5 2-1.5 3.5 0 1 .5 1.5 1 2 .5.5 1.5 1 2 1.5.3.3.5.7.5 1.2v2a1.5 1.5 0 0 0 3 0v-2c0-.5.2-.9.5-1.2.5-.5 1.5-1 2-1.5.5-.5 1-1 1-2 0-1.5-.8-2.3-1.5-3.5-.7-1.2-1.5-2-2.5-2z"/></svg></div>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">犬类</span><span class="tag">杭州</span></div>
+          <h3>走失 6 天的金毛，公园附近成功寻回</h3>
+          <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>2026年11月 · 西湖区</div>
+          <p>通过监控排查与定点蹲守，第 6 天在公园附近发现踪迹并成功找回。</p>
+          <div class="foot"><span class="days">历时 <b>6</b> 天</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="thumb">
+          <span class="status">已寻回</span>
+          <div class="pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4c1.5 0 2.5 1 3 2 .8 1.6 2.2 3 3.2 3.5 1 .5 1.8 1.5 1.8 2.5 0 1.4-1.2 2.5-2.5 2.5-.8 0-1.5-.4-2-1-.5.6-1.2 1-2 1-.4 0-.8-.1-1.1-.3"/><path d="M12 4c-1.5 0-2.5 1-3 2-.8 1.6-2.2 3-3.2 3.5-1 .5-1.8 1.5-1.8 2.5 0 1.4 1.2 2.5 2.5 2.5.8 0 1.5-.4 2-1 .5.6 1.2 1 2 1 .8 0 1.5-.3 2-.7V20h3v-3.5"/></svg></div>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">猫类</span><span class="tag">上海</span></div>
+          <h3>受惊躲藏的橘猫，次日凭线索找回</h3>
+          <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>2026年10月 · 浦东新区</div>
+          <p>联动社区发布寻宠启事，次日由好心人提供线索，迅速锁定并接回。</p>
+          <div class="foot"><span class="days">历时 <b>1</b> 天</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </div>
+      <div class="case">
+        <div class="thumb">
+          <span class="status">已寻回</span>
+          <div class="pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.2c.5-2.6 3.5-2.6 4 0M6.5 7c-.3-2.2-3-2-3.2.2-.2 2.8 2.6 2.6 3.2.4M17.5 7c.3-2.2 3-2 3.2.2.2 2.8-2.6 2.6-3.2.4"/><path d="M12 8c-1 0-1.8.8-2.5 2-.7 1.2-1.5 2-1.5 3.5 0 1 .5 1.5 1 2 .5.5 1.5 1 2 1.5.3.3.5.7.5 1.2v2a1.5 1.5 0 0 0 3 0v-2c0-.5.2-.9.5-1.2.5-.5 1.5-1 2-1.5.5-.5 1-1 1-2 0-1.5-.8-2.3-1.5-3.5-.7-1.2-1.5-2-2.5-2z"/><path d="M8 6.5c0-1.5-2-2-2-2M16 6.5c0-1.5 2-2 2-2"/></svg></div>
+        </div>
+        <div class="body">
+          <div class="tags"><span class="tag">犬类</span><span class="tag">南京</span></div>
+          <h3>跨区走失的柯基，48 小时定位接回</h3>
+          <div class="meta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>2026年9月 · 跨区</div>
+          <p>多平台信息扩散后，48 小时内锁定位置并安全接回主人身边。</p>
+          <div class="foot"><span class="days">历时 <b>2</b> 天</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">TEAM</div>
+      <h2>团队介绍</h2>
+      <p>一群热爱动物、经验丰富的寻宠人。</p>
+    </div>
+    <div class="team">
+      <div class="member">
+        <div class="avatar">林</div>
+        <div class="name">林寻</div>
+        <div class="role">创始人 / 首席寻宠师</div>
+      </div>
+      <div class="member">
+        <div class="avatar">陈</div>
+        <div class="name">陈归</div>
+        <div class="role">线索研判专家</div>
+      </div>
+      <div class="member">
+        <div class="avatar">苏</div>
+        <div class="name">苏觅</div>
+        <div class="role">社群运营 / 信息扩散</div>
+      </div>
+      <div class="member">
+        <div class="avatar">周</div>
+        <div class="name">周伴</div>
+        <div class="role">现场追踪执行</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">ABOUT</div>
+      <h2>关于我们</h2>
+    </div>
+    <div class="about-card">
+      <p>觅宠归寻宠团队成立于 2024 年，由一群长期参与宠物救助的伙伴发起。</p>
+      <p>我们相信每一次寻找都值得被认真对待，用专业方法和耐心，把走失的毛孩子平安带回家。</p>
+      <div class="q">让每一次寻找，都有回音</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact">
+      <h2>联系我们</h2>
+      <p>宠物走失，请第一时间联系我们，我们随时待命。</p>
+      <div class="channels">
+        <div class="channel"><div class="k">电话</div><div class="v">4006-087-089</div></div>
+        <div class="channel"><div class="k">抖音</div><div class="v"><a href="https://v.douyin.com/j8tCsPR6DJM/" target="_blank" rel="noopener">v.douyin.com/j8tCsPR6DJM</a></div></div>
+        <div class="channel"><div class="k">哔哩哔哩</div><div class="v"><a href="https://space.bilibili.com/356259254" target="_blank" rel="noopener">space.bilibili.com/356259254</a></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © 2026 觅宠归寻宠团队 · 让每一次寻找都有回音
+  </div>
+</footer>
+
+</body>
+</html>
